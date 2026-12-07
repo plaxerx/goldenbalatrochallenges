@@ -2,7 +2,7 @@
     "id": "VanillaChallengesPlus",
     "name": "VanillaChallenges+",
     "author": ["plaxerx"],
-    "description": "The 20 vanilla challenges again on Gold Stake with one extra twist each.",
+    "description": "More difficult versions of the vanilla challenges. Not for the faint of heart!",
     "prefix": "vcp",
     "main_file": "main.lua",
     "icon_path": "vcp_icon.png",
