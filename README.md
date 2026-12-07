@@ -3,37 +3,35 @@
 More difficult versions of the vanilla challenges for [Balatro](https://www.playbalatro.com/).
 Not for the faint of heart!
 
-All 20 vanilla challenges return on **Gold Stake** with one extra twist each. A gold challenge
-unlocks once you beat its vanilla original.
+All 20 vanilla challenges return on **Gold Stake** each with an extra twist. Gold challenges
+unlock once you beat the original.
 
 ![The gold challenges in the challenge list](docs/challenge-list.png)
 
 ## The challenges
 
-Every gold challenge has 2 discards per round unless it says otherwise.
-
-| Challenge | Twist |
+| Challenge | Extra Twist |
 |---|---|
 | **The Omelette+** | Start with 4 Eggs instead of 5 |
-| **15 Minute City+** | The deck is 7 to 10 plus three of every face card |
+| **15 Minute City+** | Deck is altered further |
 | **Rich get Richer+** | Played hands each cost $5 |
-| **On a Knife's Edge+** | Ceremonial Dagger triggers twice and destroys Eternal Jokers |
+| **On a Knife's Edge+** | Ceremonial Dagger now triggers twice and can destroy Eternal Jokers |
 | **X-ray Vision+** | 1 in 3 cards are drawn face down |
-| **Mad World+** | No Blind pays a reward |
-| **Luxury Tax+** | Hold −1 card for every $4. Vagabond and Credit Card are banned |
+| **Mad World+** | No rewards from any blind |
+| **Luxury Tax+** | Hold −1 card for every $4. Vagabond and Credit Card are also banned |
 | **Non-Perishable+** | Eternal Jokers can also be Perishable |
-| **Medusa+** | Two Marble Jokers. Aces and 10s start as Stone too |
+| **Medusa+** | Start with two Eternal Marble Jokers. Aces and 10s now start as Stone too |
 | **Double or Nothing+** | A quarter of the deck starts debuffed |
-| **Typecast+** | The lock comes after the Ante 3 Boss |
-| **Inflation+** | Rerolls raise prices too |
-| **Bram Poker+** | Buffoon Packs and Joker tags are banned. Start with Overstock and Overstock Plus |
-| **Fragile+** | A 40-card deck with no Aces, Kings or Queens |
-| **Monolith+** | No Planet cards, packs or tags. All hands start at level 2 |
-| **Blast Off+** | 2 hands and 2 discards with every source of extra hands or discards banned |
-| **Five-Card Draw+** | Played hands must contain 5 cards. 6 discards. Hand size vouchers are banned |
-| **Golden Needle+** | 5 discards |
-| **Cruelty+** | No interest and no extra-hand money. Start with $10 |
-| **Jokerless+** | Playing cards cannot have Seals. Wheel of Fortune and Temperance are banned |
+| **Typecast+** | The lock at the Ante 3 Boss instead |
+| **Inflation+** | Rerolls also raise prices |
+| **Bram Poker+** | Buffoon Packs and Joker tags are also banned. Start with Overstock and Overstock Plus |
+| **Fragile+** | A thinner 40-card deck with no Aces, Kings or Queens |
+| **Monolith+** | No Planet cards, packs, or tags. All hands start at level 2 |
+| **Blast Off+** | Discard jokers and vouchers are also banned |
+| **Five-Card Draw+** | Played hands must contain 5 cards. Hand size vouchers are also banned |
+| **Golden Needle+** | 5 discards instead of 6 |
+| **Cruelty+** | No interest and no extra hand money. Start with $10 |
+| **Jokerless+** | Seals are banned. Wheel of Fortune and Temperance are also banned |
 
 ### Example: Jokerless+
 
@@ -60,7 +58,7 @@ Restart the game.
 
 ## Compatibility
 
-Works alongside other mods. If another mod reworks Blue Stake the gold challenges still play
+Works alongside other mods. If another mod reworks Blue Stake, the gold challenges will still play
 with 2 discards.
 
 ## Credits
