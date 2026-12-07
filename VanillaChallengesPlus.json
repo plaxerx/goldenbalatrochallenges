@@ -1,0 +1,19 @@
+{
+    "id": "VanillaChallengesPlus",
+    "name": "VanillaChallenges+",
+    "author": ["plaxerx"],
+    "description": "The 20 vanilla challenges again on Gold Stake with one extra twist each.",
+    "prefix": "vcp",
+    "main_file": "main.lua",
+    "icon_path": "vcp_icon.png",
+    "version": "0.1.0",
+    "priority": 5,
+    "badge_colour": "C7972B",
+    "badge_text_colour": "FFFFFF",
+    "display_name": "VanillaChallenges+",
+    "dependencies": [
+        "Steamodded (>=1.0.0~BETA-0400)"
+    ],
+    "conflicts": [],
+    "provides": []
+}
