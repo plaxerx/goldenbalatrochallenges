@@ -192,6 +192,7 @@ end
 --============================================================
 
 local VANILLA_OF = {} -- gold challenge id -> the vanilla challenge that unlocks it
+local GOLD_DISCARDS = 2
 
 local function beaten(id)
     local p = G.PROFILES and G.PROFILES[G.SETTINGS.profile]
@@ -219,6 +220,23 @@ function G.UIDEF.challenge_list_page(_page)
         end
     end
     return root
+end
+
+-- The Gold Stake discard count reads as a default in the rules list (UI_definitions.lua:6446).
+local vcp_description_tab = G.UIDEF.challenge_description_tab
+function G.UIDEF.challenge_description_tab(args)
+    local ch = args and args._tab == 'Rules' and G.CHALLENGES[args._id]
+    if not (ch and VANILLA_OF[ch.id]) then return vcp_description_tab(args) end
+    local vanilla_params = get_starting_params
+    get_starting_params = function()
+        local params = vanilla_params()
+        params.discards = GOLD_DISCARDS
+        return params
+    end
+    local ok, tab = pcall(vcp_description_tab, args)
+    get_starting_params = vanilla_params
+    if not ok then error(tab, 0) end
+    return tab
 end
 
 --============================================================
@@ -301,7 +319,7 @@ local function challenge(key, name, vanilla_id, opts)
     for _, rule in ipairs(opts.custom or {}) do custom[#custom + 1] = rule end
     local modifiers, sets_discards = opts.modifiers or {}, false
     for _, mod in ipairs(modifiers) do sets_discards = sets_discards or mod.id == 'discards' end
-    if not sets_discards then modifiers[#modifiers + 1] = { id = 'discards', value = 2 } end -- Blue Stake's -1, whoever owns that stake
+    if not sets_discards then modifiers[#modifiers + 1] = { id = 'discards', value = GOLD_DISCARDS, no_ui = true } end -- Blue Stake's -1, whoever owns that stake
     VANILLA_OF['c_vcp_' .. key] = vanilla_id
     SMODS.Challenge{
         key = key,
