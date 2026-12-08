@@ -1,5 +1,4 @@
 -- VanillaChallenges+
---
 
 VCP = VCP or {}
 
