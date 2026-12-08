@@ -1,4 +1,4 @@
--- VanillaChallenges+ - vanilla challenges 1-20 on Gold Stake with one twist each.
+-- VanillaChallenges+ - vanilla challenges 1-20 on Gold Stake with one twist each
 
 local function m(id) return G.GAME and G.GAME.modifiers and G.GAME.modifiers[id] end
 
@@ -18,7 +18,7 @@ end
 
 local vcp_reroll = G.FUNCS.reroll_shop
 G.FUNCS.reroll_shop = function(e)
-    if m('vcp_hyperinflation') then -- mirrors the purchase bump at card.lua:1800
+    if m('vcp_hyperinflation') then
         G.GAME.inflation = G.GAME.inflation + 1
         G.E_MANAGER:add_event(Event({ func = function()
             for _, v in pairs(G.I.CARD) do
@@ -52,7 +52,6 @@ end
 -- Ceremonial Dagger (4)
 --============================================================
 
--- The second cut runs the Dagger one slot to the right, so it takes the next Joker along.
 local vcp_calc_joker = Card.calculate_joker
 function Card:calculate_joker(context, ...)
     local eff, post = vcp_calc_joker(self, context, ...)
@@ -79,7 +78,6 @@ function Card:calculate_joker(context, ...)
     return eff, post
 end
 
--- The Dagger ignores Eternal, both when it picks a target and when the cut lands.
 if SMODS.is_eternal then
     local vcp_is_eternal = SMODS.is_eternal
     function SMODS.is_eternal(card, trigger)
@@ -129,7 +127,6 @@ function Card:set_eternal(_eternal)
     return vcp_set_eternal(self, _eternal)
 end
 
--- Eternal and Perishable share a corner (stickers.png); Perishable drops two slots, below Rental.
 SMODS.Sticker:take_ownership('perishable', {
     draw = function(self, card)
         local my = card.ability.eternal and m('vcp_eternal_perishable') and card.T.h * 80 / 190 or nil
@@ -165,11 +162,10 @@ local vcp_start_run = Game.start_run
 function Game:start_run(args)
     args = args or {}
     local fresh = not args.savetext and vcp_run(args.challenge)
-    if fresh then args.stake = gold_stake() end -- vanilla pins challenges to stake 1 (button_callbacks.lua:1849)
+    if fresh then args.stake = gold_stake() end
     vcp_start_run(self, args)
     if not (fresh and G.GAME and G.GAME.modifiers) then return end
 
-    -- Cryptid replaces set_perishable; its own flag carries the rule there.
     if m('vcp_eternal_perishable') then G.GAME.modifiers.cry_eternal_perishable_compat = true end
 
     if m('vcp_level_two') then
@@ -191,7 +187,7 @@ end
 -- Challenge list
 --============================================================
 
-local VANILLA_OF = {} -- gold challenge id -> the vanilla challenge that unlocks it
+local VANILLA_OF = {}
 local GOLD_DISCARDS = 2
 
 local function beaten(id)
@@ -208,7 +204,6 @@ local function relabel(node, from, to)
     return false
 end
 
--- A locked gold challenge keeps its name on the greyed-out button.
 local vcp_list_page = G.UIDEF.challenge_list_page
 function G.UIDEF.challenge_list_page(_page)
     local root = vcp_list_page(_page)
@@ -222,7 +217,6 @@ function G.UIDEF.challenge_list_page(_page)
     return root
 end
 
--- The Gold Stake discard count reads as a default in the rules list (UI_definitions.lua:6446).
 local vcp_description_tab = G.UIDEF.challenge_description_tab
 function G.UIDEF.challenge_description_tab(args)
     local ch = args and args._tab == 'Rules' and G.CHALLENGES[args._id]
@@ -287,7 +281,6 @@ local ban_extra_hands = { { id = 'v_grabber' }, { id = 'v_nacho_tong' }, { id = 
 -- Deck builder
 --============================================================
 
--- each(rank) returns copies per suit, enhancement, seal.
 local function build_deck(each)
     local t = {}
     for _, s in ipairs(SUITS) do
@@ -319,7 +312,7 @@ local function challenge(key, name, vanilla_id, opts)
     for _, rule in ipairs(opts.custom or {}) do custom[#custom + 1] = rule end
     local modifiers, sets_discards = opts.modifiers or {}, false
     for _, mod in ipairs(modifiers) do sets_discards = sets_discards or mod.id == 'discards' end
-    if not sets_discards then modifiers[#modifiers + 1] = { id = 'discards', value = GOLD_DISCARDS, no_ui = true } end -- Blue Stake's -1, whoever owns that stake
+    if not sets_discards then modifiers[#modifiers + 1] = { id = 'discards', value = GOLD_DISCARDS, no_ui = true } end
     VANILLA_OF['c_vcp_' .. key] = vanilla_id
     SMODS.Challenge{
         key = key,
