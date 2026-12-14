@@ -510,7 +510,7 @@ challenge('jokerless_plus', 'Jokerless+', 'c_jokerless_1', {
         { id = 'c_judgement' }, { id = 'c_wraith' }, { id = 'c_soul' }, { id = 'v_antimatter' },
         ban_buffoon_packs,
         { id = 'c_talisman' }, { id = 'c_deja_vu' }, { id = 'c_trance' }, { id = 'c_medium' },
-        { id = 'c_wheel_of_fortune' }, { id = 'c_temperance' },
+        { id = 'c_wheel_of_fortune' }, { id = 'c_temperance' }, { id = 'v_blank' },
     },
     banned_tags = ban_joker_tags,
     banned_other = {

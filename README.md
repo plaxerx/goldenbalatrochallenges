@@ -31,7 +31,7 @@ unlock once you beat the original.
 | **Five-Card Draw+** | Played hands must contain 5 cards. Hand size vouchers are also banned |
 | **Golden Needle+** | 5 discards instead of 6 |
 | **Cruelty+** | No interest and no extra hand money. Start with $10 |
-| **Jokerless+** | Seals are banned. Wheel of Fortune and Temperance are also banned |
+| **Jokerless+** | Seals are banned. Wheel of Fortune, Temperance and Blank are also banned |
 
 ### Example: Jokerless+
 
