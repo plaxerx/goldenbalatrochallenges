@@ -394,8 +394,13 @@ challenge('non_perishable_plus', 'Non-Perishable+', 'c_non_perishable_1', {
 local MEDUSA_STONE = set_of('T', 'J', 'Q', 'K', 'A')
 challenge('medusa_plus', 'Medusa+', 'c_medusa_1', {
     custom = { { id = 'vcp_medusa_deck' } },
-    jokers = { { id = 'j_marble', eternal = true }, { id = 'j_marble', eternal = true } },
+    jokers = {
+        { id = 'j_marble', eternal = true },
+        { id = 'j_marble', eternal = true, edition = 'negative' },
+        { id = 'j_marble', eternal = true, edition = 'negative' },
+    },
     deck = build_deck(function(r) return 1, MEDUSA_STONE[r] and 'm_stone' or nil end),
+    banned_cards = { { id = 'j_stone' }, { id = 'j_blue_joker' } },
 })
 
 challenge('double_nothing_plus', 'Double or Nothing+', 'c_double_nothing_1', {
@@ -437,7 +442,7 @@ challenge('fragile_plus', 'Fragile+', 'c_fragile_1', {
     banned_cards = {
         { id = 'c_magician' }, { id = 'c_empress' }, { id = 'c_heirophant' }, { id = 'c_chariot' },
         { id = 'c_devil' }, { id = 'c_tower' }, { id = 'c_lovers' }, { id = 'c_incantation' },
-        { id = 'c_grim' }, { id = 'c_familiar' },
+        { id = 'c_grim' }, { id = 'c_familiar' }, { id = 'c_cryptid' },
         { id = 'p_standard_normal_1', ids = {
             'p_standard_normal_1', 'p_standard_normal_2', 'p_standard_normal_3', 'p_standard_normal_4',
             'p_standard_jumbo_1', 'p_standard_jumbo_2', 'p_standard_mega_1', 'p_standard_mega_2',
@@ -479,7 +484,7 @@ challenge('five_card_plus', 'Five-Card Draw+', 'c_five_card_1', {
     modifiers = {
         { id = 'hand_size', value = 5 }, { id = 'joker_slots', value = 7 }, { id = 'discards', value = 6 },
     },
-    jokers = { { id = 'j_card_sharp' }, { id = 'j_joker' } },
+    jokers = { { id = 'j_card_sharp', eternal = true }, { id = 'j_joker', eternal = true } },
     banned_cards = {
         { id = 'j_juggler' }, { id = 'j_troubadour' }, { id = 'j_turtle_bean' },
         { id = 'v_paint_brush' }, { id = 'v_palette' },

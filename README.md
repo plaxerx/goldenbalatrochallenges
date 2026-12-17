@@ -20,15 +20,15 @@ unlock once you beat the original.
 | **Mad World+** | No rewards from any blind |
 | **Luxury Tax+** | Hold −1 card for every $4. Vagabond and Credit Card are also banned |
 | **Non-Perishable+** | Eternal Jokers can also be Perishable |
-| **Medusa+** | Start with two Eternal Marble Jokers. Aces and 10s now start as Stone too |
+| **Medusa+** | Start with three Eternal Marble Jokers, two of them Negative. Stone Joker and Blue Joker are banned. Aces and 10s now start as Stone too |
 | **Double or Nothing+** | A quarter of the deck starts debuffed |
 | **Typecast+** | The lock at the Ante 3 Boss instead |
 | **Inflation+** | Rerolls also raise prices |
 | **Bram Poker+** | Buffoon Packs and Joker tags are also banned. Start with Overstock and Overstock Plus |
-| **Fragile+** | A thinner 40-card deck with no Aces, Kings or Queens |
+| **Fragile+** | A thinner 40-card deck with no Aces, Kings or Queens. Cryptid is also banned |
 | **Monolith+** | No Planet cards, packs, or tags. All hands start at level 2 |
 | **Blast Off+** | Discard jokers and vouchers are also banned |
-| **Five-Card Draw+** | Played hands must contain 5 cards. Hand size vouchers are also banned |
+| **Five-Card Draw+** | Played hands must contain 5 cards. Starting Jokers are Eternal. Hand size vouchers are also banned |
 | **Golden Needle+** | 5 discards instead of 6 |
 | **Cruelty+** | No interest and no extra hand money. Start with $10 |
 | **Jokerless+** | Seals are banned. Wheel of Fortune, Temperance and Blank are also banned |
