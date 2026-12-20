@@ -144,6 +144,25 @@ function Card:set_seal(_seal, silent, immediate)
 end
 
 --============================================================
+-- Legendary Jokers (all but 20)
+--============================================================
+
+local vcp_showman = SMODS.showman
+function SMODS.showman(card_key, ...)
+    if card_key == 'c_soul' and m('vcp_no_legendaries') then return false end
+    return vcp_showman(card_key, ...)
+end
+
+local vcp_create_card = create_card
+function create_card(_type, area, legendary, _rarity, skip_materialize, soulable, forced_key, ...)
+    if m('vcp_no_legendaries') then
+        G.GAME.used_jokers['c_soul'] = true
+        if forced_key == 'c_soul' then forced_key = nil end
+    end
+    return vcp_create_card(_type, area, legendary, _rarity, skip_materialize, soulable, forced_key, ...)
+end
+
+--============================================================
 -- Run-shape hooks
 --============================================================
 
@@ -167,6 +186,11 @@ function Game:start_run(args)
     if not (fresh and G.GAME and G.GAME.modifiers) then return end
 
     if m('vcp_eternal_perishable') then G.GAME.modifiers.cry_eternal_perishable_compat = true end
+
+    if m('vcp_no_legendaries') then
+        G.GAME.used_jokers['c_soul'] = true
+        for _, v in ipairs(G.P_JOKER_RARITY_POOLS[4]) do G.GAME.banned_keys[v.key] = true end
+    end
 
     if m('vcp_level_two') then
         for name in pairs(G.GAME.hands or {}) do level_up_hand(nil, name, true, 1) end
@@ -305,10 +329,12 @@ local FACE = set_of('J', 'Q', 'K')
 --============================================================
 
 local GOLD = { id = 'vcp_gold_stake' }
+local NO_LEGENDARIES = { id = 'vcp_no_legendaries' }
 
 local function challenge(key, name, vanilla_id, opts)
     opts = opts or {}
     local custom = { GOLD }
+    if not opts.jokerless then custom[2] = NO_LEGENDARIES end
     for _, rule in ipairs(opts.custom or {}) do custom[#custom + 1] = rule end
     local modifiers, sets_discards = opts.modifiers or {}, false
     for _, mod in ipairs(modifiers) do sets_discards = sets_discards or mod.id == 'discards' end
@@ -400,7 +426,7 @@ challenge('medusa_plus', 'Medusa+', 'c_medusa_1', {
         { id = 'j_marble', eternal = true, edition = 'negative' },
     },
     deck = build_deck(function(r) return 1, MEDUSA_STONE[r] and 'm_stone' or nil end),
-    banned_cards = { { id = 'j_stone' }, { id = 'j_blue_joker' } },
+    banned_cards = { { id = 'j_stone' }, { id = 'j_blue_joker' }, { id = 'j_hologram' } },
 })
 
 challenge('double_nothing_plus', 'Double or Nothing+', 'c_double_nothing_1', {
@@ -509,6 +535,7 @@ challenge('cruelty_plus', 'Cruelty+', 'c_cruelty_1', {
 })
 
 challenge('jokerless_plus', 'Jokerless+', 'c_jokerless_1', {
+    jokerless = true,
     custom = { { id = 'no_shop_jokers' }, { id = 'vcp_no_seals' } },
     modifiers = { { id = 'joker_slots', value = 0 } },
     banned_cards = {

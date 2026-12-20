@@ -5,6 +5,7 @@ return {
         },
         v_text = {
             ch_c_vcp_gold_stake         = { "Played on {C:money}Gold Stake{}" },
+            ch_c_vcp_no_legendaries     = { "{C:legendary}Legendary{} Jokers do not spawn" },
             ch_c_vcp_city_deck          = { "Deck holds only {C:attention}7{} to {C:attention}10{} and tripled face cards" },
             ch_c_vcp_hand_cost          = { "Played hands each cost {C:money}$#1#{}" },
             ch_c_vcp_follow_through     = { "{C:attention}Ceremonial Dagger{} triggers twice and destroys {C:eternal}Eternal{} Jokers" },

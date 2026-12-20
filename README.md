@@ -4,7 +4,7 @@ More difficult versions of the vanilla challenges for [Balatro](https://www.play
 Not for the faint of heart!
 
 All 20 vanilla challenges return on **Gold Stake** each with an extra twist. Gold challenges
-unlock once you beat the original.
+unlock once you beat the original. Legendary Jokers do not spawn in any of them.
 
 ![The gold challenges in the challenge list](docs/challenge-list.png)
 
@@ -20,7 +20,7 @@ unlock once you beat the original.
 | **Mad World+** | No rewards from any blind |
 | **Luxury Tax+** | Hold −1 card for every $4. Vagabond and Credit Card are also banned |
 | **Non-Perishable+** | Eternal Jokers can also be Perishable |
-| **Medusa+** | Start with three Eternal Marble Jokers, two of them Negative. Stone Joker and Blue Joker are banned. Aces and 10s now start as Stone too |
+| **Medusa+** | Start with three Eternal Marble Jokers, two of them Negative. Stone Joker, Blue Joker and Hologram are banned. Aces and 10s now start as Stone too |
 | **Double or Nothing+** | A quarter of the deck starts debuffed |
 | **Typecast+** | The lock at the Ante 3 Boss instead |
 | **Inflation+** | Rerolls also raise prices |
